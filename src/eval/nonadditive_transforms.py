@@ -109,6 +109,23 @@ def notch(x, bins):
     return rms_match(_istft(X, len(x)), x)
 
 
+def apply_gain(x, g):
+    """A fixed per-bin multiplicative gain on the complex STFT.
+
+    The soft generalisation of notch(): notch applies g in {0,1} on a chosen bin
+    set; this applies g in (0,1] on every bin, from the discriminant-subspace
+    leverage weights. Phase is untouched. With g <= 1 everywhere the source's
+    "removes, never adds" invariant holds on the gain field by construction.
+    """
+    x = as1d(x)
+    X = _stft(x)
+    g = np.asarray(g, dtype=np.float64).reshape(-1)
+    assert g.shape[0] == X.shape[0], (g.shape, X.shape)
+    assert float(g.max()) <= 1.0 + 1e-12, "gain exceeds 1: %.6g" % float(g.max())
+    G = torch.from_numpy(np.broadcast_to(g[:, None], tuple(X.shape)).copy()).to(X.dtype)
+    return rms_match(_istft(G * X, len(x)), x)
+
+
 def make_rir(length_ms, seed=1234, direct_gain=1.0, decay_db=60.0):
     """Exponentially decaying noise tail after a unit direct path.
 
@@ -132,7 +149,10 @@ def apply_rir(x, h):
     return rms_match(y, x)
 
 
-def transform(x, arm, bins=None, rir=None):
+def transform(x, arm, bins=None, rir=None, gain=None):
+    if arm == "n1lev":
+        assert gain is not None, "n1lev needs gain=; see --mask_file/--alpha"
+        return apply_gain(x, gain)
     if arm == "n1notch":
         return notch(x, bins)
     if arm == "n1rir":
@@ -342,7 +362,7 @@ def main():
 
     p = sub.add_parser("generate", help="write an arm's prompts")
     add_common(p)
-    p.add_argument("--arm", required=True, choices=("n1notch", "n1rir", "n1both"))
+    p.add_argument("--arm", required=True, choices=("n1notch", "n1rir", "n1both", "n1lev"))
     p.add_argument("--out_dir", required=True)
     p.add_argument("--diagnostic", action="store_true",
                    help="2 clips, print everything, write nothing. RUN THIS FIRST.")
@@ -356,6 +376,14 @@ def main():
                         "(e.g. .../RQA/q2) instead of to freshly watermarked audio. The clean "
                         "prompt is still used as the PESQ reference and for message bits, so "
                         "the numbers stay comparable with every other arm.")
+    p.add_argument("--mask_file", default="results/e0_masks.npz",
+                   help="n1lev: npz holding the leverage masks w_m<M>, from the "
+                        "discriminant subspace. Normalised to max 1.")
+    p.add_argument("--mask_m", type=int, default=12,
+                   help="n1lev: how many subspace directions the mask uses.")
+    p.add_argument("--alpha", type=float, default=None,
+                   help="n1lev: mask strength. g = exp(-alpha * w). Passing it "
+                        "is the curve design: PESQ is REPORTED, not matched.")
     p.add_argument("--out_arm_name", default=None,
                    help="N3: name of the output subfolder and manifest arm key "
                         "(default: --arm). Use e.g. c1 so composed arms are not confused "
@@ -511,7 +539,8 @@ def main():
         return
 
     # ---------------------------------------------------------------- generate
-    forced = (a.k is not None) or (a.l_ms is not None)
+    forced = (a.k is not None) or (a.l_ms is not None) or \
+             (getattr(a, "alpha", None) is not None)
     if bins_all is None:
         raise SystemExit("run `fratio` first -- the bin ranking must be frozen before any clip")
     if not forced and not os.path.exists(a.calib_file):
@@ -520,7 +549,8 @@ def main():
     calib = json.load(open(a.calib_file)) if os.path.exists(a.calib_file) else {}
     f = np.array([(-np.inf if v is None else float(v))
                   for v in bins_all["fratio"]], dtype=np.float64)
-    need = {"n1notch": ("n1notch",), "n1rir": ("n1rir",), "n1both": ("n1notch", "n1rir")}[a.arm]
+    need = {"n1notch": ("n1notch",), "n1rir": ("n1rir",),
+            "n1both": ("n1notch", "n1rir"), "n1lev": ()}[a.arm]
     if forced:
         K = a.k if "n1notch" in need else None
         L = a.l_ms if "n1rir" in need else None
@@ -538,6 +568,21 @@ def main():
         L = calib["n1rir"]["setting_rounded"] if "n1rir" in need else None
     bins = select_bins(f, K) if K else None
     rir = make_rir(L, seed=a.rir_seed) if L else None
+    gain = None
+    if a.arm == "n1lev":
+        if a.alpha is None:
+            raise SystemExit("--alpha is required for n1lev")
+        mz = np.load(a.mask_file)
+        key = "w_m%d" % a.mask_m
+        if key not in mz.files:
+            raise SystemExit("%s has no %s (has %s)" % (a.mask_file, key, mz.files))
+        w = np.asarray(mz[key], dtype=np.float64).reshape(-1)
+        assert w.shape[0] == N_BINS, w.shape
+        assert w.min() >= 0.0 and abs(w.max() - 1.0) < 1e-9, (w.min(), w.max())
+        gain = np.exp(-float(a.alpha) * w)
+        print("[gen] n1lev mask=%s m=%d alpha=%.4f  gain: min %.3e max %.6f  "
+              "support(w>0.01)=%d" % (a.mask_file, a.mask_m, a.alpha,
+                                      gain.min(), gain.max(), int((w > 0.01).sum())))
     out_name = getattr(a, "out_arm_name", None) or a.arm
     if getattr(a, "prompt_in", None):
         assert os.path.isdir(a.prompt_in), "--prompt_in %s is not a directory" % a.prompt_in
@@ -549,7 +594,7 @@ def main():
     rec_dir = os.path.join(a.out_dir, "records")
     recs = []
     for i, it, clean, wm, true_bits in eval_prompts(a, device, backbone, n):
-        y = transform(wm, a.arm, bins=bins, rir=rir)
+        y = transform(wm, a.arm, bins=bins, rir=rir, gain=gain)
         q = quality(clean, y)                     # A2: vs CLEAN, comparable to Q2
         q_vs_wm = quality(wm, y)                  # reported too: the transform's own cost
         q["pesq_vs_wm"] = q_vs_wm["pesq"]
