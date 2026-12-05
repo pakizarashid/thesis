@@ -1,0 +1,119 @@
+{
+ "seed": 20261204,
+ "n_calib": 100,
+ "calib_set": "all 100 evaluation clips",
+ "axis": "si_snr_vs_watermarked_base",
+ "tol_db": 0.25,
+ "bracket_hi": 800.0,
+ "targets_si_snr_wm": {
+  "w": 5.790860072521912,
+  "s": -2.382031585493934
+ },
+ "targets_8clip_superseded": {
+  "w": 2.4348963829617105,
+  "s": -5.883670264701129
+ },
+ "calibration": {
+  "leverage_w": {
+   "mask": "leverage",
+   "point": "w",
+   "alpha": 15.0,
+   "si_snr_wm": 5.790860072521912,
+   "target": 5.790860072521912,
+   "status": "fixed_by_e0b",
+   "g_min": 3.059023205018258e-07
+  },
+  "leverage_s": {
+   "mask": "leverage",
+   "point": "s",
+   "alpha": 60.0,
+   "si_snr_wm": -2.382031585493934,
+   "target": -2.382031585493934,
+   "status": "fixed_by_e0b",
+   "g_min": 8.75651076269652e-27
+  },
+  "diagonal_w": {
+   "mask": "diagonal",
+   "point": "w",
+   "alpha": 6.25,
+   "si_snr_wm": 6.020663872410928,
+   "target": 5.790860072521912,
+   "status": "ok",
+   "g_min": 0.0019304541362277093
+  },
+  "diagonal_s": {
+   "mask": "diagonal",
+   "point": "s",
+   "alpha": 20.3125,
+   "si_snr_wm": -2.578175841588876,
+   "target": -2.382031585493934,
+   "status": "ok",
+   "g_min": 1.5079722038360346e-09
+  },
+  "uniform_w": {
+   "mask": "uniform",
+   "point": "w",
+   "alpha": 2.294921875,
+   "si_snr_wm": 5.631002238809771,
+   "target": 5.790860072521912,
+   "status": "ok",
+   "g_min": 0.10076926555966018
+  },
+  "uniform_s": {
+   "mask": "uniform",
+   "point": "s",
+   "alpha": 3.3203125,
+   "si_snr_wm": -2.1748266939227565,
+   "target": -2.382031585493934,
+   "status": "ok",
+   "g_min": 0.036141535759214395
+  },
+  "random_w": {
+   "mask": "random",
+   "point": "w",
+   "alpha": 87.5,
+   "si_snr_wm": 5.5520303291090976,
+   "target": 5.790860072521912,
+   "status": "ok",
+   "g_min": 9.982350930569248e-39
+  },
+  "random_s": {
+   "mask": "random",
+   "point": "s",
+   "alpha": 375.0,
+   "si_snr_wm": -2.3982643837525517,
+   "target": -2.382031585493934,
+   "status": "ok",
+   "g_min": 1.3790159402541388e-163
+  }
+ },
+ "not_calibratable": [],
+ "keep": [
+  "leverage_w",
+  "leverage_s",
+  "diagonal_w",
+  "diagonal_s",
+  "uniform_w",
+  "uniform_s",
+  "random_w",
+  "random_s"
+ ],
+ "generate": [
+  "diagonal_w",
+  "diagonal_s",
+  "uniform_w",
+  "uniform_s",
+  "random_w",
+  "random_s"
+ ],
+ "mask_m_alias": {
+  "leverage": 12,
+  "diagonal": 101,
+  "uniform": 102,
+  "random": 103
+ },
+ "gate0": "wav_sha of clean and watermarked identical to the E0B manifest on all 100 clips",
+ "gateA": "fast si_snr reproduces nt.quality's to <1e-6 dB",
+ "masks_rebuilt_from": "results/e0_masks.npz + seed 20261204",
+ "note": "Amendment 4. Targets and controls calibrated on the full evaluation set; the 8-clip subset was off by ~3.4 dB. Bracket extended once to 800 (amendment 3B). Calibration reads SI-SNR only; no clone, acceptance or verifier score entered it."
+}
