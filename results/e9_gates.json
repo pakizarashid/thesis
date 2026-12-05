@@ -1,0 +1,68 @@
+{
+ "construction": "prompt",
+ "gate1": {
+  "target": 0.29624481856823,
+  "passed": true,
+  "measured_floor": 1.0971308417317971e-08,
+  "bound_used": 2.9802322387695312e-08,
+  "floor_method": "same calibration, GPU vs CPU, reduction order the only difference (amendment 2)",
+  "float32_ulp_at_target": 2.9802322387695312e-08,
+  "candidates": {
+   "full": {
+    "threshold": 0.3276257475463442,
+    "abs_diff": 0.03138092897811423,
+    "in_ulp": 1052969.2474929634
+   },
+   "prompt": {
+    "threshold": 0.29624481474897574,
+    "abs_diff": 3.819254246195669e-09,
+    "in_ulp": 0.12815290689468384
+   }
+  },
+  "orders_of_magnitude_of_bound_indifference": 6.914687225836061
+ },
+ "gate2": {
+  "xvect": true,
+  "campplus": true
+ },
+ "existing": {
+  "resemblyzer_eer": 0.686773419380188,
+  "resemblyzer_far1": 0.7208208441734315,
+  "ecapa": 0.2994,
+  "resnet": 0.29624481856823
+ },
+ "new": {
+  "xvect": {
+   "model": "speechbrain/spkrec-xvect-voxceleb",
+   "clip": "prompt",
+   "threshold": 0.9354592540702896,
+   "far": 0.01,
+   "eer": 0.040947368421052635,
+   "genuine_mean": 0.9499384135331522,
+   "impostor_mean": 0.8853930910011486
+  },
+  "campplus": {
+   "model": "campplus.onnx (CosyVoice-300M)",
+   "clip": "prompt",
+   "threshold": 0.6156481062938163,
+   "far": 0.01,
+   "eer": 0.06,
+   "genuine_mean": 0.7036893784512495,
+   "impostor_mean": 0.31441012277665303
+  }
+ },
+ "settings_json": "results/anticlone/prompts/E1A/clean_ctrl/manifest.json",
+ "labels_json": "results/e1a_clones/ce_clean_ctrl_f5tts_100.json",
+ "known_limitation": "n13's thresholds are calibrated on 3 s prompt pairs but applied to clone-vs-full-utterance comparisons. ResNet genuine mean 0.5957 on prompts vs 0.7870 on full utterances; EER 0.0158 vs 0.0000. Not introduced by E9, not corrected here, recorded for the paper.",
+ "ensemble_confirmed_from_source": {
+  "encoder_1": "vits.enc_q (VITS posterior, LJSpeech)",
+  "encoder_2": "gsv.enc_q (GPT-SoVITS posterior)",
+  "encoder_3": "torchaudio MFCC n_mfcc=40",
+  "encoder_4": "microsoft/wavlm-base-plus  [their 'Timbre Encoders']",
+  "encoder_5": "campplus.onnx via convert() -> torch, so gradients flow through it  [their 'Timbre Encoders']",
+  "encoder_6": "StyleTTS2 style_encoder",
+  "asr": "wav2vec2-base",
+  "source": "E2E_VGuard.py build_encoders(), read 2026-12-06"
+ },
+ "note": "Calibrated per n13's fixed-FAR procedure on clean eval clips only, construction verified against n13's committed ResNet threshold within a measured precision floor. Frozen before any protected or cloned arm was scored under them."
+}
