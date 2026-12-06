@@ -4,7 +4,10 @@ Companion to resnet_score.py, same conventions: the reference is the
 speaker's clean FULL utterance with trim_padding applied, the probe is
 the saved cloned wav, and the threshold is read from results/e9_gates.json
 rather than recomputed. Embedders are shared with verifier_calib.py so a
-threshold and the scores it judges come from identical code.
+threshold and the scores judged against it come from identical code.
+
+Known limitation, recorded not corrected: the thresholds are calibrated on
+3 s prompt pairs but applied here to clone-vs-full-utterance comparisons.
 
 Usage:
     python src/eval/extra_verifier_score.py --verifier xvect \
@@ -83,7 +86,7 @@ def main():
                    "identical to resnet_score.py and clone_eval_v2. "
                    "Threshold frozen in e9_gates.json, not recalibrated."}
     json.dump(res, open(a.out, "w"), indent=1)
-    print("%-9s %-28s n=%d miss=%d sim_mean=%.4f accept=%.3f"
+    print("%-9s %-30s n=%d miss=%d sim_mean=%.4f accept=%.3f"
           % (a.verifier, os.path.basename(a.clone_json), len(out), miss,
              res["sim_mean"] or float("nan"), acc or float("nan")))
 
