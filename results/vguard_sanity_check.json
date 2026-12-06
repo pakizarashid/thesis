@@ -1,0 +1,117 @@
+{
+ "similarity_field": "sim_ecapa",
+ "their_published_untargeted_sim": {
+  "f5tts": 0.053,
+  "xtts": 0.173,
+  "xttsv2": 0.173,
+  "cosyvoice": 0.091,
+  "fishspeech": 0.127
+ },
+ "their_published_untargeted_quality": {
+  "pesq": 1.95,
+  "snr_db": 18.52
+ },
+ "arms": [
+  {
+   "path": "results/e1a_clones/ce_clean_ctrl_f5tts_100.json",
+   "arm": "ce_clean_ctrl_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "unprotected control",
+   "n": 100,
+   "mean": 0.6808182230591774,
+   "sd": 0.08071495783272052,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/e1a_clones/ce_clean_lev15_f5tts_100.json",
+   "arm": "ce_clean_lev15_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "our perturbation",
+   "n": 100,
+   "mean": 0.6280130165815353,
+   "sd": 0.09148131814778768,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/e1a_clones/ce_clean_lev60_f5tts_100.json",
+   "arm": "ce_clean_lev60_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "our perturbation",
+   "n": 100,
+   "mean": 0.4844119793176651,
+   "sd": 0.11319437667310425,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/e1a_clones/ce_clean_vguard_f5tts_100.json",
+   "arm": "ce_clean_vguard_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "baseline (their method, our run)",
+   "n": 100,
+   "mean": 0.3828933943063021,
+   "sd": 0.15151638988316873,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/xcloner/ce_clean_ctrl_xtts_100.json",
+   "arm": "ce_clean_ctrl_xtts_100.json",
+   "cloner": "xtts",
+   "kind": "unprotected control",
+   "n": 100,
+   "mean": 0.5163268987834454,
+   "sd": 0.10758377699803985,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/xcloner/ce_clean_lev60_xtts_100.json",
+   "arm": "ce_clean_lev60_xtts_100.json",
+   "cloner": "xtts",
+   "kind": "our perturbation",
+   "n": 100,
+   "mean": 0.3107427734881639,
+   "sd": 0.12146147811701728,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/xcloner/ce_clean_vguard_xtts_100.json",
+   "arm": "ce_clean_vguard_xtts_100.json",
+   "cloner": "xtts",
+   "kind": "baseline (their method, our run)",
+   "n": 100,
+   "mean": 0.3059697045013309,
+   "sd": 0.1458610419832289,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/cmp_r0_three_arm/ce_r0_mask_f5tts_100.json",
+   "arm": "ce_r0_mask_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "our perturbation",
+   "n": 100,
+   "mean": 0.34956638935953377,
+   "sd": 0.11115609826457304,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/cmp_r0_three_arm/ce_r0_vguard_f5tts_100.json",
+   "arm": "ce_r0_vguard_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "baseline (their method, our run)",
+   "n": 100,
+   "mean": 0.2055062794778496,
+   "sd": 0.1250400047592937,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  },
+  {
+   "path": "results/cmp_r0_three_arm/ce_r0_wm_f5tts_100.json",
+   "arm": "ce_r0_wm_f5tts_100.json",
+   "cloner": "f5tts",
+   "kind": "unprotected control",
+   "n": 100,
+   "mean": 0.3962677274644375,
+   "sd": 0.1104865177218203,
+   "checkpoint": "checkpoints/route2_vmaug_R0/route2_epoch19.pt"
+  }
+ ],
+ "note": "Mean ECAPA cosine similarity per arm, averaged from the existing clone jsons, placed beside E2E-VGuard's published untargeted SIM values (NeurIPS 2025, arXiv 2511.07099). Different speakers and clips, so these are order-of-magnitude checks that our execution of their released code behaves as published - NOT a reproduction of their reported results."
+}

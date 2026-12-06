@@ -1,0 +1,209 @@
+{
+ "n_bootstrap": 10000,
+ "own_encoder_metric": "sim_ecapa",
+ "held_out_metric": "sim_resemblyzer",
+ "series": [
+  {
+   "series": "F5-TTS, clean prompts",
+   "cloner": "f5tts",
+   "n_speakers": 20,
+   "control": {
+    "sim_ecapa": 0.6808182230591774,
+    "sim_resemblyzer": 0.8870633387565613
+   },
+   "reductions": {
+    "ours|sim_ecapa": {
+     "value": 0.19640624374151233,
+     "ci": [
+      0.16776291489601136,
+      0.22689790070056914
+     ]
+    },
+    "ours|sim_resemblyzer": {
+     "value": 0.23649265557527543,
+     "ci": [
+      0.2159129691123961,
+      0.2587821033596994
+     ]
+    },
+    "base|sim_ecapa": {
+     "value": 0.2979248287528753,
+     "ci": [
+      0.2542536635696888,
+      0.342618759572506
+     ]
+    },
+    "base|sim_resemblyzer": {
+     "value": 0.10150661349296575,
+     "ci": [
+      0.07625792384147645,
+      0.12868260324001324
+     ]
+    }
+   },
+   "transfer_gap": {
+    "ours": {
+     "value": 0.0400864118337631,
+     "ci": [
+      0.011842723190784443,
+      0.06761551678180677
+     ]
+    },
+    "baseline": {
+     "value": -0.19641821525990955,
+     "ci": [
+      -0.2261493850499393,
+      -0.16802284330129608
+     ]
+    },
+    "contrast": {
+     "value": 0.23650462709367265,
+     "ci": [
+      0.19693051323294647,
+      0.27583120539784445
+     ],
+     "ci_excludes_zero": true
+    }
+   },
+   "descriptive_ratio": {
+    "ours": 1.2040994780518297,
+    "baseline": 0.3407121652729526
+   }
+  },
+  {
+   "series": "XTTS, clean prompts",
+   "cloner": "xtts",
+   "n_speakers": 20,
+   "control": {
+    "sim_ecapa": 0.5163268987834454,
+    "sim_resemblyzer": 0.8013152605295181
+   },
+   "reductions": {
+    "ours|sim_ecapa": {
+     "value": 0.20558412529528147,
+     "ci": [
+      0.17560273244976998,
+      0.23553801484405984
+     ]
+    },
+    "ours|sim_resemblyzer": {
+     "value": 0.13089843630790698,
+     "ci": [
+      0.11325198471546172,
+      0.14696745216846474
+     ]
+    },
+    "base|sim_ecapa": {
+     "value": 0.21035719428211452,
+     "ci": [
+      0.17120493065565823,
+      0.2536948174610735
+     ]
+    },
+    "base|sim_resemblyzer": {
+     "value": 0.06874099612236018,
+     "ci": [
+      0.055058609247207735,
+      0.08247302532196044
+     ]
+    }
+   },
+   "transfer_gap": {
+    "ours": {
+     "value": -0.07468568898737449,
+     "ci": [
+      -0.10566355831921104,
+      -0.04501501969993127
+     ]
+    },
+    "baseline": {
+     "value": -0.14161619815975435,
+     "ci": [
+      -0.18083893574774274,
+      -0.105422869771719
+     ]
+    },
+    "contrast": {
+     "value": 0.06693050917237986,
+     "ci": [
+      0.01505823567509662,
+      0.12354121115058653
+     ],
+     "ci_excludes_zero": true
+    }
+   },
+   "descriptive_ratio": {
+    "ours": 0.6367147080052846,
+    "baseline": 0.32678224463371647
+   }
+  },
+  {
+   "series": "F5-TTS, watermarked prompts",
+   "cloner": "f5tts",
+   "n_speakers": 20,
+   "control": {
+    "sim_ecapa": 0.3962677274644375,
+    "sim_resemblyzer": 0.7474527075886727
+   },
+   "reductions": {
+    "ours|sim_ecapa": {
+     "value": 0.046701338104903733,
+     "ci": [
+      0.02869261220097541,
+      0.06540501326322551
+     ]
+    },
+    "ours|sim_resemblyzer": {
+     "value": 0.05737169325351721,
+     "ci": [
+      0.03479578077793111,
+      0.08099383652210235
+     ]
+    },
+    "base|sim_ecapa": {
+     "value": 0.19076144798658792,
+     "ci": [
+      0.16696562658995392,
+      0.21451037040911616
+     ]
+    },
+    "base|sim_resemblyzer": {
+     "value": 0.05526156485080713,
+     "ci": [
+      0.03677853405475617,
+      0.07428285717964178
+     ]
+    }
+   },
+   "transfer_gap": {
+    "ours": {
+     "value": 0.010670355148613475,
+     "ci": [
+      -0.009797119908034946,
+      0.031713515669107406
+     ]
+    },
+    "baseline": {
+     "value": -0.1354998831357808,
+     "ci": [
+      -0.16040589121170346,
+      -0.11124583887867634
+     ]
+    },
+    "contrast": {
+     "value": 0.14617023828439427,
+     "ci": [
+      0.11842099137604231,
+      0.17464134269393988
+     ],
+     "ci_excludes_zero": true
+    }
+   },
+   "descriptive_ratio": {
+    "ours": 1.2284807155770354,
+    "baseline": 0.2896893760981122
+   }
+  }
+ ],
+ "note": "Generalisation of protection in mean cosine similarity, the baseline's own reported metric, with speaker-level bootstrap CIs. Primary statistic is the interaction (held-out reduction minus own-encoder reduction), contrasted between methods. No verifier threshold enters this analysis."
+}
