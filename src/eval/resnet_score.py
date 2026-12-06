@@ -64,9 +64,9 @@ def main():
     out, miss = [], 0
     for r in recs:
         i = r["index"]
-        cand = glob.glob(os.path.join(a.audio_dir, "**",
+        cand = sorted(glob.glob(os.path.join(a.audio_dir, "**",
                                       "sample%d_clone_*.wav" % i),
-                         recursive=True)
+                         recursive=True))
         if not cand:
             miss += 1
             continue

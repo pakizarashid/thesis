@@ -1,0 +1,123 @@
+{
+ "thresholds": {
+  "Resem @EER": 0.686773419380188,
+  "Resem @FAR1%": 0.7208208441734315,
+  "ECAPA": 0.2994,
+  "ResNet": 0.29624481856823,
+  "x-vector": 0.9354592540702896,
+  "CAM++": 0.6156481062938163
+ },
+ "acceptance": {
+  "unprotected": {
+   "Resem @EER": 0.98,
+   "Resem @FAR1%": 0.94,
+   "ECAPA": 0.96,
+   "ResNet": 0.99,
+   "x-vector": 0.53,
+   "CAM++": 0.99
+  },
+  "our perturbation": {
+   "Resem @EER": 0.42,
+   "Resem @FAR1%": 0.19,
+   "ECAPA": 0.53,
+   "ResNet": 0.66,
+   "x-vector": 0.28,
+   "CAM++": 0.2
+  },
+  "published baseline": {
+   "Resem @EER": 0.77,
+   "Resem @FAR1%": 0.61,
+   "ECAPA": 0.59,
+   "ResNet": 0.65,
+   "x-vector": 0.29,
+   "CAM++": 0.47
+  }
+ },
+ "head_to_head": [
+  {
+   "metric": "Resem @EER",
+   "delta": -0.35000000000000003,
+   "ci": [
+    -0.52,
+    -0.19000000000000006
+   ],
+   "p_raw": 1.220851017613711e-06,
+   "n": 100,
+   "skipped": false,
+   "p_holm": 6.104255088068555e-06
+  },
+  {
+   "metric": "Resem @FAR1%",
+   "delta": -0.42,
+   "ci": [
+    -0.57,
+    -0.28
+   ],
+   "p_raw": 1.5702617754687068e-08,
+   "n": 100,
+   "skipped": false,
+   "p_holm": 9.421570652812242e-08
+  },
+  {
+   "metric": "ECAPA",
+   "delta": -0.05999999999999994,
+   "ci": [
+    -0.25,
+    0.13
+   ],
+   "p_raw": 0.42959050784338615,
+   "n": 100,
+   "skipped": false,
+   "p_holm": 1.0
+  },
+  {
+   "metric": "ResNet",
+   "delta": 0.010000000000000009,
+   "ci": [
+    -0.2,
+    0.22000000000000008
+   ],
+   "p_raw": 1.0,
+   "n": 100,
+   "skipped": false,
+   "p_holm": 1.0
+  },
+  {
+   "metric": "x-vector",
+   "delta": -0.009999999999999953,
+   "ci": [
+    -0.13,
+    0.11000000000000001
+   ],
+   "p_raw": 0.9999999999999998,
+   "n": 100,
+   "skipped": false,
+   "p_holm": 1.0
+  },
+  {
+   "metric": "CAM++",
+   "delta": -0.26999999999999996,
+   "ci": [
+    -0.45000000000000007,
+    -0.07
+   ],
+   "p_raw": 0.0001980394513374506,
+   "n": 100,
+   "skipped": false,
+   "p_holm": 0.0007921578053498024
+  }
+ ],
+ "f5tts_reference": {
+  "Resem @EER": -0.55,
+  "Resem @FAR1%": -0.61,
+  "ECAPA": 0.25,
+  "ResNet": 0.22,
+  "x-vector": 0.09,
+  "CAM++": -0.27
+ },
+ "sign_flips": [
+  "ECAPA",
+  "x-vector"
+ ],
+ "note": "Five-verifier table on XTTS. Scoring only - the clone audio came from the cross-cloner run. Thresholds frozen in n13_gates.json and e9_gates.json. Both scorers patched to sort the clone-sample glob, which was previously filesystem-order and so not reproducible."
+}
