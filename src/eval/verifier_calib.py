@@ -7,15 +7,18 @@ the threshold to the (1-far) quantile of the IMPOSTOR scores. Genuine
 scores never enter the threshold - they are computed only to report class
 separation and EER as a sanity check.
 
+E9 established that n13 calibrated on the 3 s PROMPTS, not the full
+utterances: the prompt construction reproduces n13's committed ResNet
+threshold of 0.29624481856823 to 3.819e-09 (0.128 float32 ULP) while the
+full-utterance construction differs by 3.138e-02. The measured GPU-vs-CPU
+floor for this calibration is 1.0971e-08.
+
 Waveforms and speaker labels are obtained exactly as resnet_score.py
 obtains them: the waveform from load_dataset (kept as a torch tensor so
 trim_padding can take it), the speaker from the clone json's records.
 
---clip full   : the speaker's full utterance, trim_padding applied
---clip prompt : the verified clean 3 s prompt files, read from disk
-
 Usage:
-    python src/eval/verifier_calib.py --verifier resnet --clip full \
+    python src/eval/verifier_calib.py --verifier resnet --clip prompt \
         --settings_json <manifest> --labels_json <ce_*.json> --out <o.json>
 """
 import os, sys, json, argparse, types
@@ -33,6 +36,7 @@ def _here():
     return os.path.dirname(os.path.abspath(__file__))
 
 def read_settings(path):
+    """Accept whichever key this file uses. Never guess silently."""
     d = json.load(open(path))
     for k in ("settings", "args", "config"):
         if isinstance(d.get(k), dict) and all(r in d[k] for r in REQ):
@@ -59,9 +63,10 @@ class SBEmbed:
         return (e / e.norm()).cpu().numpy().astype(np.float64)
 
 class CampEmbed:
-    """CAM++ via ONNX - E2E-VGuard's own encoder_5. Feature pipeline is
-    the CosyVoice recipe this checkpoint ships with: 80-bin Kaldi fbank,
-    no dither, then per-utterance mean subtraction over time."""
+    """CAM++ via ONNX - E2E-VGuard's own encoder_5, which their
+    build_encoders() converts to Torch so gradients flow through it.
+    Feature pipeline is the CosyVoice recipe this checkpoint ships with:
+    80-bin Kaldi fbank, no dither, per-utterance mean subtraction."""
     def __init__(self, onnx_path):
         import onnxruntime as ort
         so = ort.SessionOptions()
@@ -70,8 +75,6 @@ class CampEmbed:
                                       providers=["CPUExecutionProvider"])
         self.inp = self.s.get_inputs()[0].name
         self.name = "campplus.onnx (CosyVoice-300M)"
-        print("  campplus input '%s' shape %s"
-              % (self.inp, self.s.get_inputs()[0].shape))
 
     def __call__(self, wav):
         import torchaudio.compliance.kaldi as kaldi
@@ -84,9 +87,25 @@ class CampEmbed:
         e = np.asarray(e, dtype=np.float64).reshape(-1)
         return e / (np.linalg.norm(e) + 1e-12)
 
+class ResemEmbed:
+    """Resemblyzer GE2E d-vector. The standing held-out judge: it is in
+    no loss, in no optimisation, and in no method's construction."""
+    def __init__(self, device):
+        from resemblyzer import VoiceEncoder
+        self.e = VoiceEncoder(device=device)
+        self.name = "resemblyzer GE2E"
+
+    def __call__(self, wav):
+        from resemblyzer import preprocess_wav
+        v = self.e.embed_utterance(preprocess_wav(
+            np.asarray(wav, dtype=np.float64), source_sr=SR))
+        return np.asarray(v, dtype=np.float64).reshape(-1)
+
 def build(verifier, device, onnx_path=None):
     if verifier == "campplus":
         return CampEmbed(onnx_path)
+    if verifier == "resemblyzer":
+        return ResemEmbed(device)
     return SBEmbed(verifier, device)
 
 # ------------------------------------------------------------- clips
@@ -108,7 +127,7 @@ def load_clips(settings_json, labels_json, data_root, clip, prompt_dir,
     out = []
     for i in sorted(spk):
         if clip == "full":
-            # waveform stays a torch tensor: trim_padding calls .abs()
+            # the waveform stays a torch tensor: trim_padding calls .abs()
             w = ce.trim_padding(ds[i]["waveform"].reshape(-1))
             w = np.asarray(w.detach().cpu().numpy()
                            if hasattr(w, "detach") else w,
@@ -136,8 +155,9 @@ def eer(gen, imp):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verifier", required=True,
-                    choices=["resnet", "ecapa", "xvect", "campplus"])
-    ap.add_argument("--clip", default="full", choices=["full", "prompt"])
+                    choices=["resnet", "ecapa", "xvect", "campplus",
+                             "resemblyzer"])
+    ap.add_argument("--clip", default="prompt", choices=["full", "prompt"])
     ap.add_argument("--settings_json", required=True)
     ap.add_argument("--labels_json", required=True)
     ap.add_argument("--data_root", default="/kaggle/working/ls_root")
@@ -182,7 +202,7 @@ def main():
                         "threshold = (1-far) quantile of impostor scores; "
                         "genuine scores never used for the threshold."}
     json.dump(res, open(a.out, "w"), indent=1)
-    print("%-9s clip=%-6s n=%d spk=%d gen=%d imp=%d  thr@%.0f%%FAR=%.14f  "
+    print("%-11s clip=%-6s n=%d spk=%d gen=%d imp=%d  thr@%.0f%%FAR=%.14f  "
           "gen_mean=%.4f imp_mean=%.4f  EER=%.4f"
           % (a.verifier, a.clip, n, res["n_speakers"], gen.size, imp.size,
              100 * a.far, thr, gen.mean(), imp.mean(), v_eer))
