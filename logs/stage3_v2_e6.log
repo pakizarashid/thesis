@@ -4,6 +4,10 @@
   params = torch.load(ckpt_path, map_location="cpu")
 /kaggle/working/thesis/src/models/../../external/voicemark/models.py:38: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
   self.transformer = nn.TransformerEncoder(
+/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+/kaggle/working/thesis/external/audiopure/diffusion_models/diffwave_ddpm.py:406: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(model_path)
 [LibriSpeechSubset] Loading/downloading train-clean-100 into /tmp/data/librispeech (this is a ~6.3GB download on first run, cached after)...
 [LibriSpeechSubset] Loaded cached subset index from /tmp/data/librispeech/subset_index.json
 [LibriSpeechSubset] Using 25 utterances (eval split, speaker-disjoint from the other split).
@@ -14,18 +18,36 @@ Evaluating: checkpoints/stage3_audiopure_robust_v2/stage3_epoch6.pt
 [VoiceMarkBackbone] Loaded checkpoint from epoch 46. st_model loaded separately (166 of its keys correctly absent from this checkpoint).
 [apply_lora_adapters] Wrapped 16 attention modules across ('msg_processor', 'detector') with LoRA (r=8, alpha=16). Total trainable LoRA parameters: 294,912
 [build_backbone] Loaded checkpoint checkpoints/stage3_audiopure_robust_v2/stage3_epoch6.pt (epoch 6)
-Traceback (most recent call last):
-  File "/kaggle/working/thesis/src/eval/audiopure_eval.py", line 193, in <module>
-    main()
-    ~~~~^^
-  File "/kaggle/working/thesis/src/eval/audiopure_eval.py", line 170, in main
-    denoiser = build_audiopure_denoiser(args.repo_root, reverse_timestep=args.reverse_timestep)
-  File "/kaggle/working/thesis/src/eval/audiopure_eval.py", line 62, in build_audiopure_denoiser
-    from external.audiopure.diffusion_models.diffwave_ddpm import create_diffwave_model
-  File "/kaggle/working/thesis/external/audiopure/diffusion_models/diffwave_ddpm.py", line 5, in <module>
-    from .DiffWave_Unconditional.dataset import load_Qualcomm_keyword
-  File "/kaggle/working/thesis/external/audiopure/diffusion_models/DiffWave_Unconditional/dataset.py", line 17, in <module>
-    from torchaudio.datasets.utils import (
-    ...<2 lines>...
-    )
-ImportError: cannot import name 'download_url' from 'torchaudio.datasets.utils' (/usr/local/lib/python3.13/dist-packages/torchaudio/datasets/utils.py)
+[build_audiopure_denoiser] Loaded DiffWave denoiser (24,071,681 params, reverse_timestep=25)
+  utterance 0: acc_before=1.0000 acc_after=0.5000 (purify_time=17.8s)
+  utterance 1: acc_before=1.0000 acc_after=0.3750 (purify_time=18.1s)
+  utterance 2: acc_before=1.0000 acc_after=0.5625 (purify_time=17.8s)
+  utterance 3: acc_before=1.0000 acc_after=0.5000 (purify_time=17.7s)
+  utterance 4: acc_before=1.0000 acc_after=0.5625 (purify_time=17.7s)
+  utterance 5: acc_before=1.0000 acc_after=0.4375 (purify_time=17.8s)
+  utterance 6: acc_before=1.0000 acc_after=0.5000 (purify_time=17.8s)
+  utterance 7: acc_before=1.0000 acc_after=0.6250 (purify_time=17.8s)
+  utterance 8: acc_before=1.0000 acc_after=0.5000 (purify_time=17.7s)
+  utterance 9: acc_before=1.0000 acc_after=0.1875 (purify_time=17.8s)
+  utterance 10: acc_before=1.0000 acc_after=0.6250 (purify_time=17.8s)
+  utterance 11: acc_before=1.0000 acc_after=0.2500 (purify_time=17.8s)
+  utterance 12: acc_before=1.0000 acc_after=0.3125 (purify_time=17.8s)
+  utterance 13: acc_before=1.0000 acc_after=0.4375 (purify_time=17.8s)
+  utterance 14: acc_before=1.0000 acc_after=0.4375 (purify_time=17.8s)
+  utterance 15: acc_before=1.0000 acc_after=0.4375 (purify_time=17.8s)
+  utterance 16: acc_before=1.0000 acc_after=0.4375 (purify_time=17.8s)
+  utterance 17: acc_before=1.0000 acc_after=0.3750 (purify_time=17.8s)
+  utterance 18: acc_before=1.0000 acc_after=0.7500 (purify_time=17.8s)
+  utterance 19: acc_before=1.0000 acc_after=0.6250 (purify_time=17.8s)
+  utterance 20: acc_before=1.0000 acc_after=0.3750 (purify_time=17.8s)
+  utterance 21: acc_before=1.0000 acc_after=0.4375 (purify_time=17.8s)
+  utterance 22: acc_before=1.0000 acc_after=0.5000 (purify_time=17.8s)
+  utterance 23: acc_before=1.0000 acc_after=0.5625 (purify_time=17.8s)
+  utterance 24: acc_before=1.0000 acc_after=0.5000 (purify_time=17.8s)
+
+============================================================
+ACC before purification: 1.0000
+ACC after purification:  0.4725
+ACC drop: 0.5275
+Mean purification time: 17.78s/utterance
+[main] Saved results to results/stage3_v2_audiopure_v2_e6.json
