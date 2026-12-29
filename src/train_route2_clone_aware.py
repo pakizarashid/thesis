@@ -407,6 +407,11 @@ def main():
     p.add_argument("--eval_batches", type=int, default=10)
     p.add_argument("--data_root", type=str, default="./data/librispeech")
     p.add_argument("--n_speakers", type=int, default=60)
+    p.add_argument("--extra_train_speakers", type=int, default=0,
+                   help="Scale-up (2026-12-29): append this many extra LibriSpeech speakers to the "
+                        "training set WITHOUT moving any evaluation split (see "
+                        "src/data/librispeech_extended.py). 0 = the published training set.")
+    p.add_argument("--extra_utterances_per_speaker", type=int, default=15)
     p.add_argument("--utterances_per_speaker", type=int, default=15)
     p.add_argument("--n_eval_speakers", type=int, default=20)
     p.add_argument("--eval_utterances_per_speaker", type=int, default=5)
@@ -462,13 +467,25 @@ def main():
         np.random.seed(args.seed)
     msg_seed_offset = 0 if args.seed is None else args.seed * 1_000_000
 
-    train_ds = LibriSpeechSubset(
-        root=args.data_root, n_speakers=args.n_speakers,
-        utterances_per_speaker=args.utterances_per_speaker,
-        n_eval_speakers=args.n_eval_speakers,
-        eval_utterances_per_speaker=args.eval_utterances_per_speaker,
-        sample_rate=16000, crop_seconds=args.crop_seconds, split="train",
-    )
+    if args.extra_train_speakers > 0:
+        from librispeech_extended import LibriSpeechExtendedTrain
+        train_ds = LibriSpeechExtendedTrain(
+            extra_speakers=args.extra_train_speakers,
+            extra_utterances_per_speaker=args.extra_utterances_per_speaker,
+            root=args.data_root, n_speakers=args.n_speakers,
+            utterances_per_speaker=args.utterances_per_speaker,
+            n_eval_speakers=args.n_eval_speakers,
+            eval_utterances_per_speaker=args.eval_utterances_per_speaker,
+            sample_rate=16000, crop_seconds=args.crop_seconds,
+        )
+    else:
+        train_ds = LibriSpeechSubset(
+            root=args.data_root, n_speakers=args.n_speakers,
+            utterances_per_speaker=args.utterances_per_speaker,
+            n_eval_speakers=args.n_eval_speakers,
+            eval_utterances_per_speaker=args.eval_utterances_per_speaker,
+            sample_rate=16000, crop_seconds=args.crop_seconds, split="train",
+        )
     eval_ds = LibriSpeechSubset(
         root=args.data_root, n_speakers=args.n_speakers,
         utterances_per_speaker=args.utterances_per_speaker,
