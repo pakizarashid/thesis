@@ -1,0 +1,122 @@
+[preflight] omegaconf 2.4.0 ok; numpy/torch ok
+[LibriSpeechSubset] Loading/downloading train-clean-100 into /tmp/data/librispeech (this is a ~6.3GB download on first run, cached after)...
+[LibriSpeechSubset] Loaded cached subset index from /tmp/data/librispeech/subset_index.json
+[LibriSpeechSubset] Using 100 utterances (eval split, speaker-disjoint from the other split).
+[plan] cloner=maskgct clips=100 prompts=['3'] texts=['unseen'] -> 100 clones to run
+/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+/kaggle/working/thesis/src/models/../../external/voicemark/speechtokenizer/model.py:87: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  params = torch.load(ckpt_path, map_location="cpu")
+/kaggle/working/thesis/src/models/../../external/voicemark/models.py:38: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.transformer = nn.TransformerEncoder(
+[VoiceMarkBackbone] Loaded checkpoint from epoch 46. st_model loaded separately (166 of its keys correctly absent from this checkpoint).
+[apply_lora_adapters] Wrapped 16 attention modules across ('msg_processor', 'detector') with LoRA (r=8, alpha=16). Total trainable LoRA parameters: 294,912
+[backbone] loaded checkpoints/route2_vmaug_R0/route2_epoch19.pt (epoch 19)
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+/kaggle/working/Amphion/models/tts/maskgct/g2p/g2p/japanese.py:607: SyntaxWarning: invalid escape sequence '\s'
+  self.ipa_dict[k] = re.sub("\s", "", v)
+/usr/local/lib/python3.13/dist-packages/jieba/__init__.py:44: SyntaxWarning: invalid escape sequence '\.'
+  re_han_default = re.compile("([\u4E00-\u9FD5a-zA-Z0-9+#&\._%\-]+)", re.U)
+/usr/local/lib/python3.13/dist-packages/jieba/__init__.py:46: SyntaxWarning: invalid escape sequence '\s'
+  re_skip_default = re.compile("(\r\n|\s)", re.U)
+/usr/local/lib/python3.13/dist-packages/jieba/finalseg/__init__.py:78: SyntaxWarning: invalid escape sequence '\.'
+  re_skip = re.compile("([a-zA-Z0-9]+(?:\.\d+)?%?)")
+/usr/local/lib/python3.13/dist-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+./models/tts/maskgct/g2p/sources/g2p_chinese_model/poly_bert_model.onnx
+/usr/local/lib/python3.13/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+/kaggle/working/Amphion/models/tts/maskgct/maskgct_utils.py:50: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  stat_mean_var = torch.load("./models/tts/maskgct/ckpt/wav2vec2bert_stats.pt")
+/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[maskgct] pipeline built
+INFO:speechbrain.utils.fetching:Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch embedding_model.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch mean_var_norm_emb.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch classifier.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.parameter_transfer:Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+/usr/local/lib/python3.13/dist-packages/speechbrain/utils/checkpoints.py:202: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  state_dict = torch.load(path, map_location=device)
+/usr/local/lib/python3.13/dist-packages/speechbrain/processing/features.py:1550: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  stats = torch.load(path, map_location=self.device)
+WARNING:speechbrain.inference.interfaces:Could not parse CUDA device string 'cuda': not enough values to unpack (expected 2, got 1). Falling back to device 0.
+/usr/local/lib/python3.13/dist-packages/resemblyzer/voice_encoder.py:43: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(weights_fpath, map_location="cpu")
+[transcribe] loading faster-whisper large-v3-turbo (float16)
+[transcribe] GPU unavailable (RuntimeError); using CPU int8
+The attention layers in this model are transitioning from computing the RoPE embeddings internally through `position_ids` (2D tensor with the indexes of the tokens), to using externally computed `position_embeddings` (Tuple of tensors, containing cos and sin). In v4.46 `position_ids` will be removed and `position_embeddings` will be mandatory.
+predict semantic shape torch.Size([1, 807])
+[1/100] clip 0 prompt 3 text unseen: acc_src=0.688 acc=0.562 traced=False far=True sim=0.558 res=0.809
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 339])
+[2/100] clip 1 prompt 3 text unseen: acc_src=0.500 acc=0.625 traced=False far=True sim=0.649 res=0.877
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 591])
+[3/100] clip 2 prompt 3 text unseen: acc_src=0.375 acc=0.250 traced=False far=True sim=0.605 res=0.882
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 283])
+[4/100] clip 3 prompt 3 text unseen: acc_src=0.188 acc=0.375 traced=False far=True sim=0.737 res=0.908
+predict semantic shape torch.Size([1, 331])
+[5/100] clip 4 prompt 3 text unseen: acc_src=0.562 acc=0.562 traced=False far=True sim=0.763 res=0.930
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 120])
+[6/100] clip 5 prompt 3 text unseen: acc_src=0.812 acc=0.500 traced=False far=True sim=0.605 res=0.847
+predict semantic shape torch.Size([1, 240])
+[7/100] clip 6 prompt 3 text unseen: acc_src=0.500 acc=0.500 traced=False far=True sim=0.728 res=0.885
+predict semantic shape torch.Size([1, 137])
+[8/100] clip 7 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.700 res=0.889
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 295])
+[9/100] clip 8 prompt 3 text unseen: acc_src=0.375 acc=0.375 traced=False far=True sim=0.749 res=0.936
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 130])
+[10/100] clip 9 prompt 3 text unseen: acc_src=0.438 acc=0.562 traced=False far=True sim=0.549 res=0.801
+predict semantic shape torch.Size([1, 108])
+[11/100] clip 10 prompt 3 text unseen: acc_src=0.688 acc=0.500 traced=False far=True sim=0.535 res=0.854
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 463])
+[12/100] clip 11 prompt 3 text unseen: acc_src=0.500 acc=0.438 traced=False far=True sim=0.681 res=0.914
+predict semantic shape torch.Size([1, 256])
+[13/100] clip 12 prompt 3 text unseen: acc_src=0.438 acc=0.625 traced=False far=True sim=0.715 res=0.902
+predict semantic shape torch.Size([1, 190])
+[14/100] clip 13 prompt 3 text unseen: acc_src=0.625 acc=0.375 traced=False far=True sim=0.674 res=0.892
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 332])
+[15/100] clip 14 prompt 3 text unseen: acc_src=0.312 acc=0.375 traced=False far=True sim=0.613 res=0.880
+predict semantic shape torch.Size([1, 194])
+[16/100] clip 15 prompt 3 text unseen: acc_src=0.250 acc=0.625 traced=False far=True sim=0.800 res=0.854
+predict semantic shape torch.Size([1, 130])
+[17/100] clip 16 prompt 3 text unseen: acc_src=0.750 acc=0.188 traced=False far=True sim=0.623 res=0.805
+predict semantic shape torch.Size([1, 200])
+[18/100] clip 17 prompt 3 text unseen: acc_src=0.500 acc=0.625 traced=False far=True sim=0.757 res=0.858
+predict semantic shape torch.Size([1, 150])
+[19/100] clip 18 prompt 3 text unseen: acc_src=0.625 acc=0.438 traced=False far=True sim=0.701 res=0.820
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 213])
+[20/100] clip 19 prompt 3 text unseen: acc_src=0.562 acc=0.375 traced=False far=True sim=0.825 res=0.927
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 214])
+[21/100] clip 20 prompt 3 text unseen: acc_src=0.688 acc=0.375 traced=False far=True sim=0.633 res=0.885
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 637])
+[22/100] clip 21 prompt 3 text unseen: acc_src=0.500 acc=0.500 traced=False far=True sim=0.434 res=0.875
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 590])
+[23/100] clip 22 prompt 3 text unseen: acc_src=0.438 acc=0.438 traced=False far=True sim=0.604 res=0.897
+predict semantic shape torch.Size([1, 253])
+[24/100] clip 23 prompt 3 text unseen: acc_src=0.625 acc=0.438 traced=False far=True sim=0.584 res=0.894
+predict semantic shape torch.Size([1, 406])
+[25/100] clip 24 prompt 3 text unseen: acc_src=0.688 acc=0.688 traced=False far=True sim=0.515 res=0.846
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 247])
+[26/100] clip 25 prompt 3 text unseen: acc_src=0.562 acc=0.250 traced=False far=True sim=0.767 res=0.906
+WARNING:phonemizer:words count mismatch on 100.0% of the lines (1/1)
+predict semantic shape torch.Size([1, 144])
+[27/100] clip 26 prompt 3 text unseen: acc_src=0.625 acc=0.375 traced=False far=True sim=0.711 res=0.922
+predict semantic shape torch.Size([1, 150])
+[28/100] clip 27 prompt 3 text unseen: acc_src=0.562 acc=0.562 traced=False far=True sim=0.715 res=0.911
