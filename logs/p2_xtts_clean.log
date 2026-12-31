@@ -1,0 +1,139 @@
+[preflight] omegaconf 2.4.0 ok; numpy/torch ok
+[LibriSpeechSubset] Loading/downloading train-clean-100 into /tmp/data/librispeech (this is a ~6.3GB download on first run, cached after)...
+[LibriSpeechSubset] Loaded cached subset index from /tmp/data/librispeech/subset_index.json
+[LibriSpeechSubset] Using 100 utterances (eval split, speaker-disjoint from the other split).
+[plan] cloner=xtts clips=100 prompts=['3'] texts=['unseen'] -> 100 clones to run
+/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+/kaggle/working/thesis/src/models/../../external/voicemark/speechtokenizer/model.py:87: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  params = torch.load(ckpt_path, map_location="cpu")
+/kaggle/working/thesis/src/models/../../external/voicemark/models.py:38: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.num_heads is odd
+  self.transformer = nn.TransformerEncoder(
+[VoiceMarkBackbone] Loaded checkpoint from epoch 46. st_model loaded separately (166 of its keys correctly absent from this checkpoint).
+[apply_lora_adapters] Wrapped 16 attention modules across ('msg_processor', 'detector') with LoRA (r=8, alpha=16). Total trainable LoRA parameters: 294,912
+[backbone] loaded checkpoints/route2_vmaug_R0/route2_epoch19.pt (epoch 19)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798738826.394048     964 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[xtts] loading tts_models/multilingual/multi-dataset/xtts_v2 (first run downloads weights)...
+  0%|          | 0.00/1.87G [00:00<?, ?iB/s]  1%|          | 9.51M/1.87G [00:00<00:19, 95.1MiB/s]  1%|          | 19.1M/1.87G [00:00<00:19, 95.7MiB/s]  2%|▏         | 28.7M/1.87G [00:00<00:19, 92.0MiB/s]  2%|▏         | 37.9M/1.87G [00:00<00:20, 90.2MiB/s]  3%|▎         | 46.9M/1.87G [00:00<00:20, 90.1MiB/s]  3%|▎         | 56.1M/1.87G [00:00<00:19, 90.7MiB/s]  3%|▎         | 65.2M/1.87G [00:00<00:20, 90.1MiB/s]  4%|▍         | 74.2M/1.87G [00:00<00:20, 87.7MiB/s]  4%|▍         | 83.8M/1.87G [00:00<00:19, 90.1MiB/s]  5%|▍         | 93.3M/1.87G [00:01<00:19, 91.6MiB/s]  5%|▌         | 102M/1.87G [00:01<00:21, 81.5MiB/s]   6%|▌         | 112M/1.87G [00:01<00:20, 85.9MiB/s]  7%|▋         | 122M/1.87G [00:01<00:19, 88.5MiB/s]  7%|▋         | 131M/1.87G [00:01<00:19, 90.5MiB/s]  8%|▊         | 140M/1.87G [00:01<00:19, 90.9MiB/s]  8%|▊         | 150M/1.87G [00:01<00:18, 91.0MiB/s]  9%|▊         | 159M/1.87G [00:01<00:18, 91.7MiB/s]  9%|▉         | 168M/1.87G [00:01<00:18, 92.1MiB/s] 10%|▉         | 178M/1.87G [00:01<00:18, 92.5MiB/s] 10%|█         | 187M/1.87G [00:02<00:18, 92.0MiB/s] 11%|█         | 196M/1.87G [00:02<00:18, 92.7MiB/s] 11%|█         | 206M/1.87G [00:02<00:17, 93.2MiB/s] 12%|█▏        | 215M/1.87G [00:02<00:17, 92.0MiB/s] 12%|█▏        | 224M/1.87G [00:02<00:17, 92.2MiB/s] 13%|█▎        | 234M/1.87G [00:02<00:17, 91.2MiB/s] 13%|█▎        | 243M/1.87G [00:02<00:18, 89.7MiB/s] 13%|█▎        | 252M/1.87G [00:02<00:18, 88.0MiB/s] 14%|█▍        | 260M/1.87G [00:02<00:18, 86.8MiB/s] 14%|█▍        | 269M/1.87G [00:02<00:18, 86.5MiB/s] 15%|█▍        | 278M/1.87G [00:03<00:18, 86.2MiB/s] 15%|█▌        | 286M/1.87G [00:03<00:18, 85.6MiB/s] 16%|█▌        | 295M/1.87G [00:03<00:18, 85.4MiB/s] 16%|█▌        | 304M/1.87G [00:03<00:18, 85.1MiB/s] 17%|█▋        | 312M/1.87G [00:03<00:18, 84.7MiB/s] 17%|█▋        | 321M/1.87G [00:03<00:18, 84.7MiB/s] 18%|█▊        | 329M/1.87G [00:03<00:17, 85.8MiB/s] 18%|█▊        | 338M/1.87G [00:03<00:17, 86.8MiB/s] 19%|█▊        | 347M/1.87G [00:03<00:17, 86.2MiB/s] 19%|█▉        | 356M/1.87G [00:04<00:17, 86.1MiB/s] 19%|█▉        | 364M/1.87G [00:04<00:17, 85.8MiB/s] 20%|█▉        | 373M/1.87G [00:04<00:17, 85.9MiB/s] 20%|██        | 382M/1.87G [00:04<00:17, 86.5MiB/s] 21%|██        | 390M/1.87G [00:04<00:17, 84.8MiB/s] 21%|██▏       | 399M/1.87G [00:04<00:16, 86.7MiB/s] 22%|██▏       | 408M/1.87G [00:04<00:31, 46.0MiB/s] 22%|██▏       | 417M/1.87G [00:05<00:26, 54.3MiB/s] 23%|██▎       | 427M/1.87G [00:05<00:22, 62.8MiB/s] 23%|██▎       | 436M/1.87G [00:05<00:20, 69.8MiB/s] 24%|██▍       | 446M/1.87G [00:05<00:18, 76.2MiB/s] 24%|██▍       | 455M/1.87G [00:05<00:17, 80.0MiB/s] 25%|██▍       | 464M/1.87G [00:05<00:16, 83.7MiB/s] 25%|██▌       | 474M/1.87G [00:05<00:16, 86.8MiB/s] 26%|██▌       | 483M/1.87G [00:05<00:15, 88.8MiB/s] 26%|██▋       | 492M/1.87G [00:05<00:15, 90.4MiB/s] 27%|██▋       | 502M/1.87G [00:05<00:15, 89.6MiB/s] 27%|██▋       | 511M/1.87G [00:06<00:15, 88.5MiB/s] 28%|██▊       | 520M/1.87G [00:06<00:15, 85.9MiB/s] 28%|██▊       | 529M/1.87G [00:06<00:15, 88.5MiB/s] 29%|██▉       | 539M/1.87G [00:06<00:14, 89.8MiB/s] 29%|██▉       | 548M/1.87G [00:06<00:14, 90.9MiB/s] 30%|██▉       | 557M/1.87G [00:06<00:14, 91.7MiB/s] 30%|███       | 567M/1.87G [00:06<00:14, 92.6MiB/s] 31%|███       | 576M/1.87G [00:06<00:13, 92.7MiB/s] 31%|███▏      | 585M/1.87G [00:06<00:13, 92.8MiB/s] 32%|███▏      | 595M/1.87G [00:06<00:13, 93.1MiB/s] 32%|███▏      | 604M/1.87G [00:07<00:13, 93.8MiB/s] 33%|███▎      | 614M/1.87G [00:07<00:13, 94.3MiB/s] 33%|███▎      | 623M/1.87G [00:07<00:13, 94.9MiB/s] 34%|███▍      | 633M/1.87G [00:07<00:13, 94.8MiB/s] 34%|███▍      | 642M/1.87G [00:07<00:12, 94.8MiB/s] 35%|███▍      | 652M/1.87G [00:07<00:21, 57.8MiB/s] 36%|███▌      | 663M/1.87G [00:07<00:17, 69.5MiB/s] 36%|███▌      | 675M/1.87G [00:07<00:14, 80.9MiB/s] 37%|███▋      | 687M/1.87G [00:08<00:13, 90.3MiB/s] 37%|███▋      | 699M/1.87G [00:08<00:11, 97.6MiB/s] 38%|███▊      | 711M/1.87G [00:08<00:11, 104MiB/s]  39%|███▊      | 723M/1.87G [00:08<00:10, 109MiB/s] 39%|███▉      | 736M/1.87G [00:08<00:10, 113MiB/s] 40%|████      | 748M/1.87G [00:08<00:09, 116MiB/s] 41%|████      | 760M/1.87G [00:08<00:09, 118MiB/s] 41%|████▏     | 772M/1.87G [00:08<00:09, 118MiB/s] 42%|████▏     | 784M/1.87G [00:08<00:09, 119MiB/s] 43%|████▎     | 796M/1.87G [00:08<00:08, 120MiB/s] 43%|████▎     | 809M/1.87G [00:09<00:08, 120MiB/s] 44%|████▍     | 821M/1.87G [00:09<00:08, 118MiB/s] 45%|████▍     | 833M/1.87G [00:09<00:08, 118MiB/s] 45%|████▌     | 845M/1.87G [00:09<00:08, 119MiB/s] 46%|████▌     | 857M/1.87G [00:09<00:08, 119MiB/s] 47%|████▋     | 869M/1.87G [00:09<00:08, 119MiB/s] 47%|████▋     | 881M/1.87G [00:09<00:08, 120MiB/s] 48%|████▊     | 893M/1.87G [00:09<00:08, 120MiB/s] 48%|████▊     | 905M/1.87G [00:09<00:08, 120MiB/s] 49%|████▉     | 917M/1.87G [00:09<00:07, 120MiB/s] 50%|████▉     | 929M/1.87G [00:10<00:07, 121MiB/s] 50%|█████     | 942M/1.87G [00:10<00:07, 122MiB/s] 51%|█████     | 954M/1.87G [00:10<00:07, 122MiB/s] 52%|█████▏    | 966M/1.87G [00:10<00:07, 122MiB/s] 52%|█████▏    | 979M/1.87G [00:10<00:07, 122MiB/s] 53%|█████▎    | 991M/1.87G [00:10<00:07, 122MiB/s] 54%|█████▎    | 1.00G/1.87G [00:10<00:07, 122MiB/s] 54%|█████▍    | 1.02G/1.87G [00:10<00:07, 118MiB/s] 55%|█████▌    | 1.03G/1.87G [00:10<00:07, 119MiB/s] 56%|█████▌    | 1.04G/1.87G [00:10<00:06, 119MiB/s] 56%|█████▋    | 1.05G/1.87G [00:11<00:07, 109MiB/s] 57%|█████▋    | 1.06G/1.87G [00:11<00:07, 105MiB/s] 58%|█████▊    | 1.07G/1.87G [00:11<00:07, 110MiB/s] 58%|█████▊    | 1.09G/1.87G [00:11<00:06, 113MiB/s] 59%|█████▉    | 1.10G/1.87G [00:11<00:06, 115MiB/s] 59%|█████▉    | 1.11G/1.87G [00:11<00:06, 117MiB/s] 60%|██████    | 1.12G/1.87G [00:11<00:06, 117MiB/s] 61%|██████    | 1.13G/1.87G [00:11<00:06, 118MiB/s] 61%|██████▏   | 1.15G/1.87G [00:11<00:06, 117MiB/s] 62%|██████▏   | 1.16G/1.87G [00:12<00:06, 116MiB/s] 63%|██████▎   | 1.17G/1.87G [00:12<00:05, 117MiB/s] 63%|██████▎   | 1.18G/1.87G [00:12<00:05, 118MiB/s] 64%|██████▍   | 1.19G/1.87G [00:12<00:05, 118MiB/s] 65%|██████▍   | 1.21G/1.87G [00:12<00:05, 119MiB/s] 65%|██████▌   | 1.22G/1.87G [00:12<00:05, 119MiB/s] 66%|██████▌   | 1.23G/1.87G [00:12<00:05, 118MiB/s] 66%|██████▋   | 1.24G/1.87G [00:12<00:05, 119MiB/s] 67%|██████▋   | 1.25G/1.87G [00:12<00:05, 119MiB/s] 68%|██████▊   | 1.27G/1.87G [00:12<00:05, 118MiB/s] 68%|██████▊   | 1.28G/1.87G [00:13<00:05, 102MiB/s] 69%|██████▉   | 1.29G/1.87G [00:13<00:05, 97.4MiB/s] 70%|██████▉   | 1.30G/1.87G [00:13<00:05, 102MiB/s]  70%|███████   | 1.31G/1.87G [00:13<00:05, 105MiB/s] 71%|███████   | 1.32G/1.87G [00:13<00:05, 107MiB/s] 71%|███████▏  | 1.33G/1.87G [00:13<00:04, 108MiB/s] 72%|███████▏  | 1.34G/1.87G [00:13<00:04, 108MiB/s] 73%|███████▎  | 1.36G/1.87G [00:13<00:04, 110MiB/s] 73%|███████▎  | 1.37G/1.87G [00:13<00:04, 110MiB/s] 74%|███████▎  | 1.38G/1.87G [00:14<00:04, 111MiB/s] 74%|███████▍  | 1.39G/1.87G [00:14<00:04, 110MiB/s] 75%|███████▍  | 1.40G/1.87G [00:14<00:04, 111MiB/s] 76%|███████▌  | 1.41G/1.87G [00:14<00:04, 111MiB/s] 76%|███████▌  | 1.42G/1.87G [00:14<00:03, 112MiB/s] 77%|███████▋  | 1.43G/1.87G [00:14<00:03, 112MiB/s] 77%|███████▋  | 1.44G/1.87G [00:14<00:03, 111MiB/s] 78%|███████▊  | 1.46G/1.87G [00:14<00:03, 111MiB/s] 79%|███████▊  | 1.47G/1.87G [00:14<00:03, 112MiB/s] 79%|███████▉  | 1.48G/1.87G [00:14<00:03, 111MiB/s] 80%|███████▉  | 1.49G/1.87G [00:15<00:03, 111MiB/s] 80%|████████  | 1.50G/1.87G [00:15<00:03, 112MiB/s] 81%|████████  | 1.51G/1.87G [00:15<00:03, 112MiB/s] 82%|████████▏ | 1.52G/1.87G [00:15<00:03, 112MiB/s] 82%|████████▏ | 1.53G/1.87G [00:15<00:02, 112MiB/s] 83%|████████▎ | 1.55G/1.87G [00:15<00:02, 112MiB/s] 83%|████████▎ | 1.56G/1.87G [00:15<00:02, 112MiB/s] 84%|████████▍ | 1.57G/1.87G [00:15<00:02, 112MiB/s] 85%|████████▍ | 1.58G/1.87G [00:15<00:02, 112MiB/s] 85%|████████▌ | 1.59G/1.87G [00:15<00:02, 113MiB/s] 86%|████████▌ | 1.60G/1.87G [00:16<00:02, 113MiB/s] 86%|████████▋ | 1.61G/1.87G [00:16<00:02, 113MiB/s] 87%|████████▋ | 1.63G/1.87G [00:16<00:02, 105MiB/s] 88%|████████▊ | 1.64G/1.87G [00:16<00:02, 107MiB/s] 88%|████████▊ | 1.65G/1.87G [00:16<00:02, 109MiB/s] 89%|████████▉ | 1.66G/1.87G [00:16<00:01, 110MiB/s] 89%|████████▉ | 1.67G/1.87G [00:16<00:01, 111MiB/s] 90%|█████████ | 1.68G/1.87G [00:16<00:01, 111MiB/s] 91%|█████████ | 1.69G/1.87G [00:16<00:01, 111MiB/s] 91%|█████████▏| 1.70G/1.87G [00:16<00:01, 112MiB/s] 92%|█████████▏| 1.72G/1.87G [00:17<00:01, 113MiB/s] 92%|█████████▏| 1.73G/1.87G [00:17<00:01, 113MiB/s] 93%|█████████▎| 1.74G/1.87G [00:17<00:01, 114MiB/s] 94%|█████████▎| 1.75G/1.87G [00:17<00:01, 114MiB/s] 94%|█████████▍| 1.76G/1.87G [00:17<00:00, 114MiB/s] 95%|█████████▍| 1.77G/1.87G [00:17<00:00, 113MiB/s] 96%|█████████▌| 1.78G/1.87G [00:17<00:00, 110MiB/s] 96%|█████████▌| 1.80G/1.87G [00:17<00:00, 107MiB/s] 97%|█████████▋| 1.81G/1.87G [00:17<00:00, 105MiB/s] 97%|█████████▋| 1.82G/1.87G [00:17<00:00, 105MiB/s] 98%|█████████▊| 1.83G/1.87G [00:18<00:00, 107MiB/s] 98%|█████████▊| 1.84G/1.87G [00:18<00:00, 109MiB/s] 99%|█████████▉| 1.85G/1.87G [00:18<00:00, 109MiB/s]100%|█████████▉| 1.86G/1.87G [00:18<00:00, 110MiB/s]100%|██████████| 1.87G/1.87G [00:18<00:00, 101MiB/s]
+0.00iB [00:00, ?iB/s]4.37kiB [00:00, 8.28MiB/s]
+0.00iB [00:00, ?iB/s]361kiB [00:00, 31.7MiB/s]
+  0%|          | 0.00/32.0 [00:00<?, ?iB/s]100%|██████████| 32.0/32.0 [00:00<00:00, 60.8kiB/s]
+  0%|          | 0.00/7.75M [00:00<?, ?iB/s]100%|██████████| 7.75M/7.75M [00:00<00:00, 80.2MiB/s]
+INFO:speechbrain.utils.fetching:Fetch hyperparams.yaml: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch embedding_model.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch mean_var_norm_emb.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch classifier.ckpt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.fetching:Fetch label_encoder.txt: Fetching from HuggingFace Hub 'speechbrain/spkrec-ecapa-voxceleb' if not cached
+INFO:speechbrain.utils.parameter_transfer:Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+/usr/local/lib/python3.13/dist-packages/speechbrain/utils/checkpoints.py:202: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  state_dict = torch.load(path, map_location=device)
+/usr/local/lib/python3.13/dist-packages/speechbrain/processing/features.py:1550: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  stats = torch.load(path, map_location=self.device)
+WARNING:speechbrain.inference.interfaces:Could not parse CUDA device string 'cuda': not enough values to unpack (expected 2, got 1). Falling back to device 0.
+/usr/local/lib/python3.13/dist-packages/resemblyzer/voice_encoder.py:43: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(weights_fpath, map_location="cpu")
+[1/100] clip 0 prompt 3 text unseen: acc_src=0.688 acc=0.688 traced=False far=True sim=0.468 res=0.791
+[2/100] clip 1 prompt 3 text unseen: acc_src=0.500 acc=0.438 traced=False far=True sim=0.602 res=0.820
+[3/100] clip 2 prompt 3 text unseen: acc_src=0.375 acc=0.625 traced=False far=True sim=0.557 res=0.827
+[4/100] clip 3 prompt 3 text unseen: acc_src=0.188 acc=0.625 traced=False far=True sim=0.434 res=0.816
+[5/100] clip 4 prompt 3 text unseen: acc_src=0.562 acc=0.500 traced=False far=True sim=0.535 res=0.795
+[6/100] clip 5 prompt 3 text unseen: acc_src=0.812 acc=0.438 traced=False far=True sim=0.475 res=0.752
+[7/100] clip 6 prompt 3 text unseen: acc_src=0.500 acc=0.562 traced=False far=True sim=0.554 res=0.861
+[8/100] clip 7 prompt 3 text unseen: acc_src=0.562 acc=0.500 traced=False far=True sim=0.471 res=0.822
+[9/100] clip 8 prompt 3 text unseen: acc_src=0.375 acc=0.375 traced=False far=True sim=0.496 res=0.853
+[10/100] clip 9 prompt 3 text unseen: acc_src=0.438 acc=0.562 traced=False far=True sim=0.357 res=0.715
+[11/100] clip 10 prompt 3 text unseen: acc_src=0.688 acc=0.625 traced=False far=True sim=0.534 res=0.753
+[12/100] clip 11 prompt 3 text unseen: acc_src=0.500 acc=0.438 traced=False far=True sim=0.555 res=0.811
+[13/100] clip 12 prompt 3 text unseen: acc_src=0.438 acc=0.312 traced=False far=True sim=0.679 res=0.817
+[14/100] clip 13 prompt 3 text unseen: acc_src=0.625 acc=0.438 traced=False far=True sim=0.657 res=0.854
+[15/100] clip 14 prompt 3 text unseen: acc_src=0.312 acc=0.438 traced=False far=True sim=0.529 res=0.837
+[16/100] clip 15 prompt 3 text unseen: acc_src=0.250 acc=0.750 traced=False far=True sim=0.684 res=0.780
+[17/100] clip 16 prompt 3 text unseen: acc_src=0.750 acc=0.750 traced=False far=True sim=0.643 res=0.757
+[18/100] clip 17 prompt 3 text unseen: acc_src=0.500 acc=0.625 traced=False far=True sim=0.632 res=0.810
+[19/100] clip 18 prompt 3 text unseen: acc_src=0.625 acc=0.375 traced=False far=True sim=0.684 res=0.758
+[20/100] clip 19 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.551 res=0.820
+[21/100] clip 20 prompt 3 text unseen: acc_src=0.688 acc=0.562 traced=False far=True sim=0.621 res=0.820
+[22/100] clip 21 prompt 3 text unseen: acc_src=0.500 acc=0.250 traced=False far=True sim=0.469 res=0.779
+[23/100] clip 22 prompt 3 text unseen: acc_src=0.438 acc=0.438 traced=False far=True sim=0.495 res=0.741
+[24/100] clip 23 prompt 3 text unseen: acc_src=0.625 acc=0.500 traced=False far=True sim=0.633 res=0.759
+[25/100] clip 24 prompt 3 text unseen: acc_src=0.688 acc=0.500 traced=False far=True sim=0.587 res=0.831
+[26/100] clip 25 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.517 res=0.824
+[27/100] clip 26 prompt 3 text unseen: acc_src=0.625 acc=0.750 traced=False far=True sim=0.668 res=0.798
+[28/100] clip 27 prompt 3 text unseen: acc_src=0.562 acc=0.375 traced=False far=True sim=0.496 res=0.834
+[29/100] clip 28 prompt 3 text unseen: acc_src=0.500 acc=0.438 traced=False far=True sim=0.619 res=0.796
+[30/100] clip 29 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.464 res=0.772
+[31/100] clip 30 prompt 3 text unseen: acc_src=0.500 acc=0.688 traced=False far=True sim=0.615 res=0.811
+[32/100] clip 31 prompt 3 text unseen: acc_src=0.625 acc=0.688 traced=False far=True sim=0.711 res=0.785
+[33/100] clip 32 prompt 3 text unseen: acc_src=0.688 acc=0.375 traced=False far=True sim=0.578 res=0.834
+[34/100] clip 33 prompt 3 text unseen: acc_src=0.562 acc=0.625 traced=False far=True sim=0.670 res=0.794
+[35/100] clip 34 prompt 3 text unseen: acc_src=0.500 acc=0.625 traced=False far=True sim=0.448 res=0.814
+[36/100] clip 35 prompt 3 text unseen: acc_src=0.688 acc=0.625 traced=False far=True sim=0.625 res=0.873
+[37/100] clip 36 prompt 3 text unseen: acc_src=0.312 acc=0.375 traced=False far=True sim=0.559 res=0.825
+[38/100] clip 37 prompt 3 text unseen: acc_src=0.750 acc=0.688 traced=False far=True sim=0.686 res=0.828
+[39/100] clip 38 prompt 3 text unseen: acc_src=0.375 acc=0.688 traced=False far=True sim=0.436 res=0.770
+[40/100] clip 39 prompt 3 text unseen: acc_src=0.438 acc=0.625 traced=False far=True sim=0.406 res=0.787
+[41/100] clip 40 prompt 3 text unseen: acc_src=0.375 acc=0.375 traced=False far=True sim=0.475 res=0.779
+[42/100] clip 41 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.511 res=0.707
+[43/100] clip 42 prompt 3 text unseen: acc_src=0.500 acc=0.438 traced=False far=True sim=0.385 res=0.683
+[44/100] clip 43 prompt 3 text unseen: acc_src=0.312 acc=0.250 traced=False far=True sim=0.437 res=0.774
+[45/100] clip 44 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.585 res=0.800
+[46/100] clip 45 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.466 res=0.638
+[47/100] clip 46 prompt 3 text unseen: acc_src=0.250 acc=0.438 traced=False far=True sim=0.595 res=0.817
+[48/100] clip 47 prompt 3 text unseen: acc_src=0.375 acc=0.625 traced=False far=True sim=0.607 res=0.764
+[49/100] clip 48 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.519 res=0.829
+[50/100] clip 49 prompt 3 text unseen: acc_src=0.438 acc=0.438 traced=False far=True sim=0.632 res=0.749
+[51/100] clip 50 prompt 3 text unseen: acc_src=0.625 acc=0.562 traced=False far=True sim=0.580 res=0.771
+[52/100] clip 51 prompt 3 text unseen: acc_src=0.562 acc=0.562 traced=False far=True sim=0.417 res=0.840
+[53/100] clip 52 prompt 3 text unseen: acc_src=0.375 acc=0.562 traced=False far=True sim=0.427 res=0.728
+[54/100] clip 53 prompt 3 text unseen: acc_src=0.438 acc=0.562 traced=False far=True sim=0.437 res=0.821
+[55/100] clip 54 prompt 3 text unseen: acc_src=0.688 acc=0.250 traced=False far=True sim=0.504 res=0.857
+[56/100] clip 55 prompt 3 text unseen: acc_src=0.438 acc=0.625 traced=False far=True sim=0.605 res=0.879
+[57/100] clip 56 prompt 3 text unseen: acc_src=0.312 acc=0.625 traced=False far=True sim=0.552 res=0.866
+[58/100] clip 57 prompt 3 text unseen: acc_src=0.688 acc=0.500 traced=False far=True sim=0.471 res=0.784
+[59/100] clip 58 prompt 3 text unseen: acc_src=0.500 acc=0.438 traced=False far=True sim=0.770 res=0.851
+[60/100] clip 59 prompt 3 text unseen: acc_src=0.500 acc=0.562 traced=False far=True sim=0.423 res=0.725
+[61/100] clip 60 prompt 3 text unseen: acc_src=0.688 acc=0.688 traced=False far=True sim=0.442 res=0.861
+[62/100] clip 61 prompt 3 text unseen: acc_src=0.500 acc=0.500 traced=False far=True sim=0.222 res=0.846
+[63/100] clip 62 prompt 3 text unseen: acc_src=0.438 acc=0.625 traced=False far=True sim=0.517 res=0.829
+[64/100] clip 63 prompt 3 text unseen: acc_src=0.688 acc=0.562 traced=False far=True sim=0.474 res=0.787
+[65/100] clip 64 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.585 res=0.859
+[66/100] clip 65 prompt 3 text unseen: acc_src=0.375 acc=0.750 traced=False far=True sim=0.635 res=0.840
+[67/100] clip 66 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.538 res=0.838
+[68/100] clip 67 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.425 res=0.830
+[69/100] clip 68 prompt 3 text unseen: acc_src=0.438 acc=0.438 traced=False far=True sim=0.569 res=0.810
+[70/100] clip 69 prompt 3 text unseen: acc_src=0.312 acc=0.312 traced=False far=True sim=0.264 res=0.805
+[71/100] clip 70 prompt 3 text unseen: acc_src=0.375 acc=0.375 traced=False far=True sim=0.449 res=0.734
+[72/100] clip 71 prompt 3 text unseen: acc_src=0.312 acc=0.562 traced=False far=True sim=0.621 res=0.743
+[73/100] clip 72 prompt 3 text unseen: acc_src=0.438 acc=0.438 traced=False far=True sim=0.466 res=0.755
+[74/100] clip 73 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.528 res=0.747
+[75/100] clip 74 prompt 3 text unseen: acc_src=0.500 acc=0.625 traced=False far=True sim=0.587 res=0.735
+[76/100] clip 75 prompt 3 text unseen: acc_src=0.500 acc=0.312 traced=False far=True sim=0.537 res=0.844
+[77/100] clip 76 prompt 3 text unseen: acc_src=0.375 acc=0.688 traced=False far=True sim=0.570 res=0.871
+[78/100] clip 77 prompt 3 text unseen: acc_src=0.438 acc=0.438 traced=False far=True sim=0.541 res=0.868
+[79/100] clip 78 prompt 3 text unseen: acc_src=0.375 acc=0.438 traced=False far=True sim=0.355 res=0.849
+[80/100] clip 79 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.600 res=0.906
+[81/100] clip 80 prompt 3 text unseen: acc_src=0.438 acc=0.812 traced=True far=True sim=0.441 res=0.763
+[82/100] clip 81 prompt 3 text unseen: acc_src=0.750 acc=0.375 traced=False far=True sim=0.433 res=0.739
+[83/100] clip 82 prompt 3 text unseen: acc_src=0.875 acc=0.438 traced=False far=True sim=0.625 res=0.874
+[84/100] clip 83 prompt 3 text unseen: acc_src=0.562 acc=0.625 traced=False far=True sim=0.532 res=0.718
+[85/100] clip 84 prompt 3 text unseen: acc_src=0.500 acc=0.375 traced=False far=True sim=0.629 res=0.806
+[86/100] clip 85 prompt 3 text unseen: acc_src=0.562 acc=0.375 traced=False far=True sim=0.587 res=0.786
+[87/100] clip 86 prompt 3 text unseen: acc_src=0.500 acc=0.500 traced=False far=True sim=0.420 res=0.796
+[88/100] clip 87 prompt 3 text unseen: acc_src=0.500 acc=0.250 traced=False far=True sim=0.584 res=0.795
+[89/100] clip 88 prompt 3 text unseen: acc_src=0.500 acc=0.562 traced=False far=True sim=0.516 res=0.853
+[90/100] clip 89 prompt 3 text unseen: acc_src=0.688 acc=0.438 traced=False far=True sim=0.194 res=0.816
+[91/100] clip 90 prompt 3 text unseen: acc_src=0.500 acc=0.562 traced=False far=True sim=0.313 res=0.829
+[92/100] clip 91 prompt 3 text unseen: acc_src=0.625 acc=0.438 traced=False far=True sim=0.537 res=0.809
+[93/100] clip 92 prompt 3 text unseen: acc_src=0.438 acc=0.375 traced=False far=True sim=0.432 res=0.797
+[94/100] clip 93 prompt 3 text unseen: acc_src=0.562 acc=0.562 traced=False far=True sim=0.228 res=0.734
+[95/100] clip 94 prompt 3 text unseen: acc_src=0.438 acc=0.562 traced=False far=True sim=0.352 res=0.762
+[96/100] clip 95 prompt 3 text unseen: acc_src=0.625 acc=0.500 traced=False far=True sim=0.574 res=0.888
+[97/100] clip 96 prompt 3 text unseen: acc_src=0.562 acc=0.438 traced=False far=True sim=0.489 res=0.846
+[98/100] clip 97 prompt 3 text unseen: acc_src=0.500 acc=0.625 traced=False far=True sim=0.688 res=0.886
+[99/100] clip 98 prompt 3 text unseen: acc_src=0.375 acc=0.625 traced=False far=True sim=0.448 res=0.781
+[100/100] clip 99 prompt 3 text unseen: acc_src=0.375 acc=0.562 traced=False far=True sim=0.461 res=0.867
+
+=== summary (prompt|text) ===
+3|unseen {'n_ok': 100, 'n_failed': 0, 'acc_source_mean': 0.5062, 'acc_mean': 0.5025, 'traced_rate': 0.01, 'far_rate': 1.0, 'sim_ecapa_mean': 0.5221, 'sim_resemblyzer_mean': 0.8029}
+saved results/p2_ce_xtts_clean.json
